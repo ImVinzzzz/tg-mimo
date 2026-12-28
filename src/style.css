@@ -1,0 +1,247 @@
+:root {
+  --notte: #170c20;
+  --quinta: #28163a;
+  --bordo: #523a68;
+  --gesso: #fff6ea;
+  --nebbia: #c9b8d6;
+  --rosso: #ff3b4e;
+  --team: #ff8a1f;
+  --titoli: 'Bowlby One', 'Arial Black', sans-serif;
+  --scatto: cubic-bezier(0.2, 1.5, 0.4, 1);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--notte);
+  color: var(--gesso);
+  font: 500 1.125rem/1.4 'Gabarito Variable', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+button, input { font: inherit; color: inherit; }
+ul, ol { list-style: none; padding: 0; }
+h1, h2 { font-family: var(--titoli); font-weight: 400; line-height: 1.02; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--gesso); outline-offset: 3px; }
+h2:focus { outline: none; }
+
+/* Studio: due riflettori che prendono il colore della squadra di turno */
+.studio {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  background:
+    conic-gradient(from 152deg at 12% -12%, transparent, color-mix(in oklab, var(--team) 24%, transparent) 14deg, transparent 30deg),
+    conic-gradient(from 178deg at 88% -12%, transparent, color-mix(in oklab, var(--team) 24%, transparent) 16deg, transparent 30deg),
+    radial-gradient(90% 46% at 50% 108%, color-mix(in oklab, var(--team) 34%, var(--notte)), transparent),
+    var(--notte);
+}
+.barra { grid-row: 1; }
+main { grid-row: 2; width: min(100%, 84rem); margin-inline: auto; padding: 1rem clamp(1rem, 4vw, 3.5rem) 1.5rem; }
+
+/* Barra in alto */
+.barra { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding: 1rem clamp(1rem, 4vw, 3.5rem) 0; min-height: 4rem; }
+.comandi { margin-left: auto; display: flex; gap: 0.5rem; }
+.tasto-icona {
+  min-width: 2.75rem; height: 2.75rem; padding: 0 0.75rem; display: inline-flex; gap: 0.5rem; align-items: center; justify-content: center;
+  border: 0; border-radius: 0.9rem; background: var(--quinta); cursor: pointer; transition: background 0.15s;
+}
+.tasto-icona:hover { background: var(--bordo); }
+.tabellone { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tabellone li {
+  display: flex; align-items: center; gap: 0.7rem; padding: 0.3rem 0.4rem 0.3rem 0.9rem; border-radius: 0.9rem;
+  background: var(--quinta); color: var(--team); font-weight: 700; transition: background 0.3s, color 0.3s;
+}
+.tabellone strong {
+  font: 400 1.2rem/1 var(--titoli); min-width: 2.1rem; padding: 0.45rem 0.5rem; text-align: center; border-radius: 0.6rem;
+  background: var(--team); color: var(--notte); animation: rimbalzo 0.5s var(--scatto);
+}
+.tabellone .attiva { background: var(--team); color: var(--notte); }
+.tabellone .attiva strong { background: var(--notte); color: var(--team); }
+
+/* Tasti: grossi pulsanti da regia */
+.tasto {
+  --base: var(--team);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.7em; cursor: pointer;
+  border: 0; border-radius: 1.1rem; padding: 0.85em 1.4em; font-weight: 800; font-size: 1.15rem;
+  background: var(--base); color: var(--notte);
+  box-shadow: 0 0.4rem 0 color-mix(in oklab, var(--base) 55%, #000);
+  transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s, filter 0.15s;
+}
+.tasto:hover { filter: brightness(1.08); }
+.tasto:active { transform: translateY(0.3rem); box-shadow: 0 0.1rem 0 color-mix(in oklab, var(--base) 55%, #000); }
+.tasto:disabled { opacity: 0.45; cursor: default; }
+.tasto-grande { font: 400 clamp(1.2rem, 2vw, 1.6rem)/1.1 var(--titoli); }
+.tasto-vuoto { --base: #523a68; color: var(--gesso); }
+.tasto-testo { border: 0; background: none; padding: 0.4rem 0; font-weight: 700; color: var(--gesso); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; white-space: nowrap; }
+
+/* Home */
+.home {
+  display: grid; align-items: center; align-content: center; column-gap: clamp(2rem, 5vw, 5rem); row-gap: clamp(1.25rem, 3.5vh, 2.25rem);
+  grid-template: 'testata tv' auto 'regia tv' auto / minmax(0, 1fr) minmax(0, 0.85fr);
+}
+.testata { grid-area: testata; }
+.home-tv { grid-area: tv; }
+.regia { grid-area: regia; display: grid; gap: 1.1rem; }
+.testata h1 { font-size: clamp(3.4rem, min(8.6vw, 17vh), 8rem); line-height: 0.95; white-space: nowrap; }
+.testata .tg { display: inline-block; background: var(--rosso); color: var(--gesso); padding: 0.06em 0.18em 0.1em; border-radius: 0.16em; rotate: -4deg; animation: timbro 0.6s var(--scatto) backwards; }
+.testata .mimo { display: inline-block; animation: spinta 0.7s 0.2s var(--scatto) backwards; }
+.testata p { margin-top: 0.9rem; font-size: clamp(1.2rem, 2.1vw, 1.7rem); color: var(--nebbia); text-wrap: balance; }
+
+.scelta { border: 0; padding: 0; min-width: 0; }
+.scelta legend { padding: 0; margin-bottom: 0.4rem; font-weight: 700; color: var(--nebbia); }
+.scelta-riga { display: inline-flex; background: var(--quinta); border-radius: 1rem; padding: 0.3rem; }
+.scelta label { cursor: pointer; }
+.scelta input { position: absolute; opacity: 0; }
+.scelta label span { display: grid; place-items: center; min-width: 3rem; height: 2.6rem; padding: 0 0.8rem; border-radius: 0.75rem; font-weight: 800; transition: background 0.15s; }
+.scelta label:hover span { background: var(--bordo); }
+.scelta input:checked + span { background: var(--gesso); color: var(--notte); }
+.scelta input:focus-visible + span { outline: 3px solid var(--gesso); outline-offset: 3px; }
+.nomi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.nomi li { animation: spinta 0.4s var(--scatto) backwards; }
+.nomi label { display: flex; align-items: center; background: var(--team); color: var(--notte); border-radius: 1rem; padding-right: 1rem; cursor: text; }
+.nomi label:focus-within { outline: 3px solid var(--gesso); outline-offset: 3px; }
+.nomi input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 0.7rem 0.5rem 0.7rem 1rem; font-weight: 800; font-size: 1.2rem; }
+.nomi input::placeholder { color: inherit; opacity: 0.6; }
+.nomi svg { font-size: 0.85rem; opacity: 0.6; }
+.opzioni { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+.regia > .tasto { justify-self: start; margin-top: 0.3rem; }
+
+/* Pronti */
+.pronti { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.pronti-tv { animation: spinta 0.5s var(--scatto) backwards; }
+.pronti-testo { display: grid; gap: 1.3rem; justify-items: start; }
+.giro { font-weight: 700; color: var(--nebbia); margin-bottom: -0.8rem; }
+.pronti h2, .finale h2 { font-size: clamp(2.5rem, min(5.6vw, 11vh), 5.5rem); color: var(--team); overflow-wrap: anywhere; }
+.pronti h2 span, .finale h2 span { display: block; font-size: 0.42em; line-height: 1.3; color: var(--gesso); }
+.ruoli { display: grid; gap: 0.6rem; font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
+.ruoli li { display: flex; gap: 0.8rem; }
+.ruoli svg { color: var(--team); margin-top: 0.18em; }
+.ultimo { display: flex; flex-wrap: wrap; gap: 0 1.2rem; align-items: center; font-size: 1rem; color: var(--nebbia); }
+.ultimo b { color: var(--team); }
+
+/* Notizia */
+.notizia { display: grid; grid-template-rows: auto 1fr auto; gap: clamp(1rem, 3vh, 2rem); align-items: center; width: min(100%, 100rem); }
+.notizia .lancio { grid-row: 2; }
+.lancio { rotate: -1.5deg; animation: schianto 0.55s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
+.lancio-etichetta {
+  display: inline-flex; gap: 0.8rem; background: var(--rosso); color: var(--gesso); font: 400 clamp(1rem, 2vw, 1.6rem)/1 var(--titoli);
+  padding: 0.65em 0.9em 1.3em; border-radius: 1rem 1rem 0 0; margin: 0 0 -0.7em 1.5rem;
+}
+.lancio-etichetta span { color: var(--notte); }
+.lancio h2 {
+  position: relative; background: var(--team); color: var(--notte); border-radius: 1.6rem;
+  font-size: clamp(1.6rem, min(7.2vw, 10.2vh), 9rem); user-select: none; padding: 0.42em 0.5em 0.5em; hyphens: manual; overflow-wrap: break-word;
+  box-shadow: 0 0.18em 0 color-mix(in oklab, var(--team) 50%, #000);
+}
+.verdetto { grid-row: 3; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: stretch; padding-top: 1rem; }
+.verdetto .tasto-grande { padding-inline: 2em; }
+.crono { grid-row: 1; display: flex; align-items: center; gap: 1.2rem; }
+.crono-barra { flex: 1; height: 0.9rem; border-radius: 1rem; background: var(--quinta); overflow: hidden; }
+.crono i { display: block; height: 100%; border-radius: inherit; background: var(--team); transform-origin: left; transition: transform 1s linear; }
+.crono strong { font: 400 clamp(1.5rem, 3vw, 2.4rem)/1 var(--titoli); min-width: 2.4ch; text-align: right; }
+.crono-fine i { background: var(--rosso); }
+.crono-fine strong { color: var(--rosso); }
+
+/* Finale */
+.finale { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.finale-testo { display: grid; gap: 1.6rem; justify-items: start; }
+.finale-tasti { display: flex; flex-wrap: wrap; gap: 1rem; }
+.podio-area { align-self: end; display: grid; justify-items: center; }
+.podio-tv { width: min(62%, 40vh); margin-bottom: 1rem; }
+.podio { width: 100%; display: flex; gap: 0.6rem; align-items: end; height: clamp(9rem, 32vh, 18rem); }
+.podio li {
+  flex: 1; min-width: 0; height: calc(5.4rem + (100% - 5.4rem) * var(--h)); display: grid; align-content: start; justify-items: center; padding: 0.7rem 0.3rem;
+  background: var(--team); color: var(--notte); border-radius: 1.1rem 1.1rem 0 0; font-weight: 800; line-height: 1.1; text-align: center;
+  transform-origin: bottom; animation: cresci 0.8s 0.2s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; transition: height 0.4s;
+}
+.podio strong { font: 400 2.2rem/1.1 var(--titoli); }
+.podio span { max-width: 100%; overflow-wrap: anywhere; }
+
+/* Striscia delle notizie in basso */
+.striscia { grid-row: 3; background: var(--gesso); color: var(--notte); font-weight: 700; overflow: hidden; }
+.striscia-nastro { display: flex; width: max-content; animation: scorri 70s linear infinite; }
+.striscia p { display: flex; padding: 0.55rem 0; }
+.striscia span { white-space: nowrap; }
+.striscia span::after { content: ''; display: inline-block; width: 0.55rem; height: 0.55rem; margin: 0 1.4rem 0.1rem; background: var(--rosso); rotate: 45deg; }
+
+/* Stacco a tutto schermo dopo ogni verdetto */
+.stacco { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; text-align: center; background: var(--team); color: var(--notte); padding: 1rem; animation: stacco 1.9s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.stacco div { display: grid; gap: 1rem; justify-items: center; animation: timbro 0.5s 0.25s var(--scatto) backwards; }
+.stacco strong { font: 400 clamp(7rem, 30vmin, 20rem)/0.9 var(--titoli); rotate: -6deg; }
+.stacco span { font: 400 clamp(1.3rem, 3.4vw, 2.8rem)/1.15 var(--titoli); text-wrap: balance; }
+
+/* Il mimo */
+.mimo-tv { display: block; width: 100%; max-height: 66vh; overflow: visible; }
+.antenna, .piedi { fill: none; stroke: var(--bordo); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.pomello { fill: var(--rosso); }
+.scocca { fill: var(--team); transition: fill 0.4s; }
+.fondale { fill: #3b2354; }
+.mondo { fill: none; stroke: var(--team); stroke-width: 3; opacity: 0.35; }
+.giacca { fill: #0f0716; }
+.bavero { fill: var(--bordo); }
+.cravatta, .basco { fill: var(--team); transition: fill 0.4s; }
+.basco { stroke: var(--notte); stroke-width: 5; }
+.picciolo { fill: none; stroke: var(--notte); stroke-width: 7; stroke-linecap: round; }
+.sopracciglia, .naso, .piega { fill: none; stroke: var(--notte); stroke-width: 5; stroke-linecap: round; }
+.naso, .piega { stroke-width: 3; opacity: 0.5; }
+.bulbo { fill: #fff; stroke: var(--notte); stroke-width: 4; }
+.bocca { fill: var(--rosso); }
+.bocca-felice, .umore-felice .bocca-neutra { display: none; }
+.umore-felice .bocca-felice { display: block; }
+.manica { fill: none; stroke: #0f0716; stroke-width: 42; stroke-linecap: round; }
+.dita, .dita-bordo { fill: none; stroke-linecap: round; }
+.dita { stroke: var(--gesso); stroke-width: 15; }
+.dita-bordo { stroke: var(--notte); stroke-width: 22; }
+.palmo { fill: var(--gesso); }
+.palmo-bordo { fill: var(--notte); }
+.riflesso { fill: #fff; opacity: 0.07; }
+.testa { transform-origin: 220px 260px; animation: dondola 7s ease-in-out infinite; }
+.occhi { transform-origin: 220px 190px; animation: batti 4.6s infinite; }
+.sopracciglia { animation: alza 7s ease-in-out infinite; }
+.mano { animation: tasta 5.6s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+.mano-dx { animation-delay: -2.8s; }
+.umore-felice .mano { animation: saluta 0.7s ease-in-out infinite alternate; }
+
+@keyframes tasta { 0%, 18%, 100% { transform: none; } 26%, 46% { transform: translate(5px, -30px); } 54%, 74% { transform: translate(24px, 14px); } 84% { transform: none; } }
+@keyframes saluta { from { transform: translateY(-26px) rotate(-10deg); } to { transform: translateY(-34px) rotate(14deg); } }
+@keyframes dondola { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes batti { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.08); } }
+@keyframes alza { 0%, 55%, 75%, 100% { transform: none; } 60%, 70% { transform: translateY(-7px); } }
+@keyframes scorri { to { transform: translateX(-50%); } }
+@keyframes rimbalzo { from { transform: scale(1.6); } }
+@keyframes timbro { from { opacity: 0; transform: scale(2.4) rotate(-14deg); } }
+@keyframes spinta { from { opacity: 0; transform: translateX(-2.5rem); } }
+@keyframes schianto { from { opacity: 0; transform: scale(1.5) rotate(5deg); } }
+@keyframes cresci { from { transform: scaleY(0); } }
+@keyframes stacco { 0% { clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); } 22%, 74% { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); } 100% { clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%); } }
+
+@media (max-width: 52rem) {
+  .home { grid-template: 'testata' 'tv' 'regia' / minmax(0, 1fr); align-content: start; }
+  .testata h1 { font-size: clamp(2.6rem, 16vw, 7rem); }
+  .home-tv, .pronti-tv { width: min(64%, 17rem); margin-inline: auto; }
+  .regia > .tasto { justify-self: stretch; }
+  .pronti, .finale { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 1.5rem; }
+  .lancio h2 { font-size: clamp(1.5rem, min(10vw, 5.6vh), 5rem); }
+  .podio span { font-size: 0.9rem; }
+  .verdetto .tasto { flex: 1 1 100%; }
+  .barra { flex-direction: column-reverse; align-items: stretch; }
+  .finale .podio-tv { width: 9rem; }
+}
+
+/* Portatili e proiettori con poca altezza */
+@media (min-width: 52.01rem) and (max-height: 47rem) {
+  .barra { min-height: 0; padding-top: 0.75rem; }
+  .fase-home .barra { position: absolute; right: 0; z-index: 1; }
+  main { padding-block: 0.6rem 1rem; }
+  .home { row-gap: 0.9rem; }
+  .regia { gap: 0.7rem; }
+  .testata h1 { font-size: min(8vw, 14vh); }
+  .testata p { margin-top: 0.4rem; }
+  .nomi input { padding-block: 0.5rem; }
+  .notizia { gap: 0.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

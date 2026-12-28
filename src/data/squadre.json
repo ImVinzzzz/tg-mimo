@@ -1,0 +1,6 @@
+[
+  { "id": "arancione", "nome": "Arancioni", "colore": "#ff8a1f" },
+  { "id": "fucsia", "nome": "Fucsia", "colore": "#ff4fa3" },
+  { "id": "verde", "nome": "Verde mela", "colore": "#9be31d" },
+  { "id": "azzurro", "nome": "Azzurri", "colore": "#2fc9ff" }
+]
